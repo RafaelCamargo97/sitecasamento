@@ -5,18 +5,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rafaela & Rafael | Nosso Casamento</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
+    <!-- Preload Custom Font -->
+    <link rel="preload"
+          href="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/fonts/lovely_coffee.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        @font-face {
+            font-family: 'Lovely Coffee';
+            src: url('https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/fonts/lovely_coffee.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+          @font-face {
+            font-family: 'Lovely Coffee';
+            src: url('https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/fonts/lovely_coffee.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* Explicit font classes - these override Tailwind */
+        .font-lovely-coffee { 
+            font-family: "Lovely Coffee", cursive !important; 
+            font-weight: 400 !important; /* Force normal weight for custom font */
+            font-synthesis: none; /* Prevent browser from synthesizing bold/italic */
+        }
+        .font-playfair { 
+            font-family: "Playfair Display", serif !important; 
+        }
+        .font-poppins {
+            font-family: "Poppins", sans-serif !important;
+        }
+    </style>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'lovely-coffee': ['"Lovely Coffee"', 'cursive'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'poppins': ['"Poppins"', 'sans-serif']
+                        
+                    },
+                    colors: {
+                        'background-light': '#F9F8F6',
+                        'text-dark': '#4a4a4a',
+                        'accent': '#C5A880', 
+                        'present-btn': '#556B2F',
+                        'present-btn-hover': '#445425' 
+                    }
+                }
+            }
+        }
+    </script>
     
-    <!-- Font Awesome (para ícones) -->
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-
 </head>
 
     <!-- MENU DE NAVEGAÇÃO FIXO -->
@@ -24,7 +83,7 @@
         <div class="container mx-auto px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo / Nome do Casal -->
-                <a href="#home" class="font-playfair text-xl font-bold text-black">
+                <a href="#home" class="font-lovely-coffee text-2xl lg:text-5xl text-black">
                     Rafaela & Rafael
                 </a>
 
@@ -60,22 +119,29 @@
 
 <body class="bg-background-light font-poppins text-text-dark">
 
-    <!-- HERO SECTION -->
-    <header id="home" class="relative h-screen flex items-top justify-center text-white text-center overflow-hidden">
+<!-- HERO SECTION -->
+    <header id="home" class="relative h-screen flex items-center justify-center text-white text-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="imagens/outros/placeholder_casal.JPEG" 
-                 alt="Foto do casal Rafaela e Rafael" 
-                 class="w-full h-full object-cover object-top">
+            <picture>
+                <!-- Fonte para telas MAIORES que 768px (Desktop) -->
+                <source media="(min-width: 768px)" srcset="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/placeholder_casal_desk.jpg">
+                
+                <!-- Imagem padrão para telas MENORES (Mobile) -->
+                <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/placeholder_casal_mobile.jpg" 
+                     alt="Foto do casal Rafaela e Rafael" 
+                     class="w-full h-full object-cover object-bottom">
+            </picture>
+
             <div class="absolute inset-0 bg-black opacity-40"></div>
         </div>
         <div class="relative z-10 p-4">
-            <h1 class="font-playfair text-5xl md:text-7xl lg:text-8xl" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
-                <br><br>Rafaela & Rafael
+            <h1 class="font-lovely-coffee text-5xl lg:text-[140px]" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Rafaela & Rafael
             </h1>
-            <p class="mt-4 text-lg md:text-xl font-light" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+            <p class="mt-4 text-xl md:text-2xl font-light" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
                 Vamos nos casar!
             </p>
-            <p class="mt-2 text-lg md:text-xl font-light" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+            <p class="mt-2 text-xl md:text-2xl font-light" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
                 28 de Fevereiro de 2026
             </p>
         </div>
@@ -116,7 +182,7 @@
             <div class="container mx-auto px-6 lg:px-8">
                 <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-16">
                     <div class="w-full md:w-1/2">
-                        <img src="imagens/outros/nossa_historia.png" 
+                        <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/nossa_historia.png" 
                              alt="Foto do casal em um momento descontraído"
                              class="rounded-lg shadow-xl w-full h-auto object-cover aspect-square">
                     </div>
@@ -124,19 +190,16 @@
                         <h2 class="font-playfair text-4xl lg:text-5xl text-gray-800 mb-6">
                             Nossa História
                         </h2>
-                        <div class="text-base leading-relaxed space-y-4">
+                        <div class="text-base leading-relaxed space-y-4 text-justify">
                             <p>
                                 Já parou para pensar o tanto de coisas que tiveram que acontecer em nossas vidas para estarmos onde estamos hoje? Quantas pessoas tivemos que conhecer, nos afastar, perder. Quantas vezes tivemos que mudar nosso rumo ou a quantos lugares tivemos que ir.
                             </p>
                             <p>
-                                A nossa história começou em 26/02/2022, em um lugar que não era para estarmos e em uma festa que não gostamos até hoje.
-                                Sim, através de convites de amigos em comum, nossos caminhos se cruzaram e fomos parar em Ilhabela, em um carnaval, em uma festa de música eletrônica.
+                                A nossa história começou em 26/02/2022, em uma viagem de última hora, (porque duas pessoas haviam cancelado), através de convites de amigos em comum, nossos caminhos se cruzaram e fomos parar em Ilhabela, em um carnaval, em uma festa de música eletrônica.
+                                Um lugar que não era para estarmos e em uma festa que não gostamos até hoje. Um amigo nosso em comum nos apresentou falando "esse nome não vai ser difícil de esquecer". E não foi mesmo!
                             </p>
                             <p>
-                                Um amigo nosso em comum nos apresentou falando "esse nome não vai ser difícil de esquecer". E não foi mesmo!
-                            </p>
-                            <p>
-                                Depois daquela viagem, não nos desgrudamos mais. Alguns dias depois, já estávamos namorando, 9 meses mais tarde morando juntos, depois de 3 anos mudando de cidade e agora, quase 4 anos depois, vamos nos casar! E tudo no NOSSO tempo. 
+                                Depois daquela viagem, não nos desgrudamos mais. Alguns dias depois, já estávamos namorando, 9 meses mais tarde morando juntos, depois de 3 anos mudando de cidade e agora, quase 4 anos depois, vamos nos casar! E tudo no nosso tempo. 
                             </p>
                             <p>
                                 Agora estamos prontos para essa nova fase, para ter muitas histórias para contar e momentos para viver. 
@@ -158,10 +221,16 @@
                 <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
                     <div class="w-full md:w-1/2">
                         <h3 class="font-playfair text-3xl text-gray-800 mb-6">Cerimônia e Recepção</h3>
-                        <div class="space-y-4 text-lg">
-                            <p class="flex items-start"><i class="fa-solid fa-calendar-days w-6 text-accent pt-1"></i> 28 de Fevereiro de 2026</p>
-                            <p class="flex items-start"><i class="fa-solid fa-clock w-6 text-accent pt-1"></i> Sábado, às 17h00</p>
-                            <p class="flex items-start"><i class="fa-solid fa-location-dot w-6 text-accent pt-1"></i> Estrada do Servidão Santa Terezinha, 14 - Sítio Stª. Terezinha Salto,SP</p>
+                            <div class="space-y-4 text-lg">
+                            <p class="flex items-start"><i class="fa-solid fa-calendar-days w-6 text-accent pt-1 mr-1"></i> 28 de Fevereiro de 2026</p>
+                            <p class="flex items-start"><i class="fa-solid fa-clock w-6 text-accent pt-1 mr-1"></i> Sábado, às 17h00</p>
+                            <div class="relative">
+                                <p id="address-text" class="flex items-start cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-location-dot w-6 text-accent pt-1 mr-3"></i>
+                                    <span>Estrada do Servidão Santa Terezinha, 14 - Sítio Stª. Terezinha - Salto, SP</span>
+                                </p>
+                                <span id="copy-tooltip" class="hidden absolute -bottom-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Endereço Copiado!</span>
+                            </div>
                         </div>
                         <a href="https://maps.app.goo.gl/TzubaJhKLjNxPTXz7" target="_blank" class="inline-block mt-8 text-accent font-semibold hover:underline transition-colors duration-300">
                             Ver no Google Maps
@@ -180,21 +249,36 @@
                     </div>
                 </div>
                 <div id="trajes" class="max-w-4xl mx-auto text-center mt-20">
-                    <h3 class="font-playfair text-3xl text-gray-800 mb-4">Trajes</h3>
-                    <p class="text-xl font-semibold mb-4">Esporte Fino</p>
-                    <p class="max-w-2xl mx-auto text-gray-600 mb-12">
-                        Branco é a cor da noiva, azul é a cor das madrinhas, então, para as mulheres sugerimos, deixar essas duas cores de fora das suas opções.
-                    </p>
-                    <div class="flex flex-col md:flex-row justify-center items-start gap-8 md:gap-12">
-                        <div class="flex-1">
-                            <img src="imagens/trajes/feminino.png" alt="Exemplo de traje feminino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
-                            <h4 class="font-semibold text-lg">Exemplo Traje Feminino</h4>
-                        </div>
-                        <div class="flex-1">
-                            <img src="imagens/trajes/masculino.png" alt="Exemplo de traje masculino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
-                            <h4 class="font-semibold text-lg">Exemplo Traje Masculino</h4>
+                    <h3 class="font-playfair text-4xl lg:text-5xl text-gray-800 mb-16 text-center">Trajes</h3>
+
+                    <div class="max-w-2xl mx-auto mb-12 text-left">
+                        <div class="text-base text-gray-700 space-y-3">
+                            <p>O código de vestimenta para o nosso grande dia é <strong>Esporte Fino</strong>. <br> A cerimônia será ao ar livre, então tecidos leves são uma ótima escolha.</p>
+                            <p><strong>Para elas:</strong> Vestidos, macacões e conjuntos elegantes. <br> <em>*Uso de sapatos de salto são opcionais.</em></p>
+                            <p><strong>Para eles:</strong> Calça social ou de sarja com camisa.  <br> <em>*Blazer, sapato social e gravata são opcionais.</em></p>
                         </div>
                     </div>
+
+                    <div class="flex flex-col md:flex-row justify-center items-start gap-8 md:gap-12">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-lg mb-2">Exemplo Traje Masculino</h4>
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/trajes/masculino.png" alt="Exemplo de traje masculino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-lg mb-2">Exemplo Traje Feminino</h4>
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/trajes/feminino.png" alt="Exemplo de traje feminino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
+                        </div>
+                    </div>
+
+                    <div class="mb-12">
+                        <div class="flex items-start gap-3 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg text-left">
+                            <i class="fa-solid fa-circle-info text-blue-500 text-xl mt-1 flex-shrink-0"></i>
+                            <p class="text-gray-700 italic text-sm">
+                                Branco é a cor da noiva e azul é a cor das madrinhas, então para as mulheres, sugerimos deixar essas duas cores de fora de suas opções.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -206,87 +290,129 @@
                     Dicas para os Convidados
                 </h2>
 
-                <!-- Hotéis -->
+            <!-- Hotéis -->
                 <div class="mb-20">
-                    <h3 class="font-playfair text-3xl text-gray-800 mb-12 text-center">
+                    <h3 class="font-playfair text-3xl text-gray-800 mb-6 text-center">
                         Onde se Hospedar
                     </h3>
-                    <!-- Layout para 4 hotéis -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
                         <!-- Hotel 1 -->
-                        <div class="bg-background-light p-6 rounded-lg shadow-md text-center">
-                            <img src="imagens/hoteis/unihotel.png" alt="Hotel Unihotel Salto" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
-                            <h4 class="font-semibold text-xl mb-2 text-gray-900">Unihotel Salto</h4>
-                            <p class="text-gray-600 mb-2 flex items-start justify-center text-left"><i class="fa-solid fa-location-dot text-sm text-accent mr-2 mt-1"></i>Av. Getúlio Vargas, 444 - Vila Sao Francisco, Salto - SP</p>
-                            <p class="text-gray-600 mb-4 flex items-center justify-center"><i class="fa-solid fa-phone text-sm text-accent mr-2"></i>11 2840-4000</p>
-                            <p class="text-sm text-gray-700 bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded-r-lg text-left"><i class="fa-solid fa-circle-info text-yellow-500 mr-2"></i><strong>Importante:</strong> Este é o hotel mais próximo e terá uma van para ir e voltar do casamento.</p>
+                        <div class="bg-background-light p-6 rounded-lg shadow-md relative">
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/unihotel.png" alt="Hotel Unihotel Salto" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">UniHotel Salto</h4>
+                            <div class="space-y-2 text-gray-600">
+                                <p id="address-hotel-1" class="flex items-start cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-location-dot text-sm text-accent mr-3 mt-1 flex-shrink-0"></i>
+                                    <span>Av. Getúlio Vargas, 444 - Vila Sao Francisco, Salto - SP</span>
+                                </p>
+                                <p id="phone-hotel-1" class="flex items-center cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-phone text-sm text-accent mr-3 flex-shrink-0"></i>
+                                    <span>11 2840-4000</span>
+                                </p>
+                            </div>
+                            <span id="tooltip-hotel-1-address" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Endereço Copiado!</span>
+                            <span id="tooltip-hotel-1-phone" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Telefone Copiado!</span>
+                            <p class="text-sm text-gray-700 bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded-r-lg text-left mt-4"><i class="fa-solid fa-circle-info text-yellow-500 mr-2"></i><strong>Importante:</strong> Este é o hotel mais próximo e terá uma van para ir e voltar do casamento.</p>
                         </div>
                         <!-- Hotel 2 -->
-                        <div class="bg-background-light p-6 rounded-lg shadow-md text-center">
-                            <img src="imagens/hoteis/gandini.png" alt="Gandini Hotel" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
-                            <h4 class="font-semibold text-xl mb-2 text-gray-900">Gandini Hotel</h4>
-                            <p class="text-gray-600 mb-2 flex items-start justify-center text-left"><i class="fa-solid fa-location-dot text-sm text-accent mr-2 mt-1"></i>R. Argemiro da Silveira D'elboux, 120 - Alto da Vila Nova, Itu - SP</p>
-                            <p class="text-gray-600 flex items-center justify-center"><i class="fa-solid fa-phone text-sm text-accent mr-2"></i>11 4024-9700</p>
+                        <div class="bg-background-light p-6 rounded-lg shadow-md relative">
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/gandini.png" alt="Gandini Hotel" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Gandini Hotel</h4>
+                            <div class="space-y-2 text-gray-600">
+                                <p id="address-hotel-2" class="flex items-start cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-location-dot text-sm text-accent mr-3 mt-1 flex-shrink-0"></i>
+                                    <span>R. Argemiro da Silveira D'elboux, 120 - Alto da Vila Nova, Itu - SP</span>
+                                </p>
+                                <p id="phone-hotel-2" class="flex items-center cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-phone text-sm text-accent mr-3 flex-shrink-0"></i>
+                                    <span>11 4024-9700</span>
+                                </p>
+                            </div>
+                            <span id="tooltip-hotel-2-address" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Endereço Copiado!</span>
+                            <span id="tooltip-hotel-2-phone" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Telefone Copiado!</span>
                         </div>
                         <!-- Hotel 3 -->
-                        <div class="bg-background-light p-6 rounded-lg shadow-md text-center">
-                            <img src="imagens/hoteis/kk.png" alt="Hotel KK" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
-                            <h4 class="font-semibold text-xl mb-2 text-gray-900">Hotel KK</h4>
-                            <p class="text-gray-600 mb-2 flex items-start justify-center text-left"><i class="fa-solid fa-location-dot text-sm text-accent mr-2 mt-1"></i>R. Pres. Kenedy, 48 - Centro, Itu - SP</p>
-                            <p class="text-gray-600 flex items-center justify-center"><i class="fa-solid fa-phone text-sm text-accent mr-2"></i>11 95881-0444</p>
+                        <div class="bg-background-light p-6 rounded-lg shadow-md relative">
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/kk.png" alt="Hotel KK" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Hotel KK</h4>
+                            <div class="space-y-2 text-gray-600">
+                                <p id="address-hotel-3" class="flex items-start cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-location-dot text-sm text-accent mr-3 mt-1 flex-shrink-0"></i>
+                                    <span>R. Pres. Kenedy, 48 - Centro, Itu - SP</span>
+                                </p>
+                                <p id="phone-hotel-3" class="flex items-center cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-phone text-sm text-accent mr-3 flex-shrink-0"></i>
+                                    <span>11 95881-0444</span>
+                                </p>
+                            </div>
+                            <span id="tooltip-hotel-3-address" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Endereço Copiado!</span>
+                            <span id="tooltip-hotel-3-phone" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Telefone Copiado!</span>
                         </div>
                         <!-- Hotel 4 -->
-                        <div class="bg-background-light p-6 rounded-lg shadow-md text-center">
-                            <img src="imagens/hoteis/ibis.png" alt="Hotel Ibis Itu" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover object-top">
-                            <h4 class="font-semibold text-xl mb-2 text-gray-900">Ibis Itu</h4>
-                            <p class="text-gray-600 mb-2 flex items-start justify-center text-left"><i class="fa-solid fa-location-dot text-sm text-accent mr-2 mt-1"></i>Av Wolko Orni Yedlin 1251, Complexo Plaza Shopping, Itu - SP</p>
-                            <p class="text-gray-600 flex items-center justify-center"><i class="fa-solid fa-phone text-sm text-accent mr-2"></i>11 3414-3454</p>
+                        <div class="bg-background-light p-6 rounded-lg shadow-md relative">
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/ibis.png" alt="Hotel Ibis Itu" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover object-top">
+                            <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Ibis Itu</h4>
+                            <div class="space-y-2 text-gray-600">
+                                <p id="address-hotel-4" class="flex items-start cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-location-dot text-sm text-accent mr-3 mt-1 flex-shrink-0"></i>
+                                    <span>Av Wolko Orni Yedlin 1251, Complexo Plaza Shopping, Itu - SP</span>
+                                </p>
+                                <p id="phone-hotel-4" class="flex items-center cursor-pointer hover:text-accent transition-colors">
+                                    <i class="fa-solid fa-phone text-sm text-accent mr-3 flex-shrink-0"></i>
+                                    <span>11 3414-3454</span>
+                                </p>
+                            </div>
+                            <span id="tooltip-hotel-4-address" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Endereço Copiado!</span>
+                            <span id="tooltip-hotel-4-phone" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md py-1 px-2 shadow-lg">Telefone Copiado!</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Dicas de maquiagem e penteado -->
                 <div>
-                    <h3 class="font-playfair text-3xl text-gray-800 mb-12 text-center">
+                    <h3 class="font-playfair text-4xl lg:text-5xl text-gray-800 mb-12 text-center">
                         Maquiagem e Penteado
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
-                        <!-- Coluna 1: Salões -->
-                        <div>
+                    <div class="max-w-4xl mx-auto text-center">
+                        <!-- Salões de Beleza -->
+                        <div class="mb-8">
                             <h4 class="font-semibold text-xl mb-4 text-gray-900">Salões de Beleza</h4>
-                            <div class="space-y-3">
+                            <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
                                 <a href="https://instagram.com/florencehairitu" target="_blank" class="inline-flex items-center text-gray-700 hover:text-accent transition-colors">
-                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> @florencehairitu
+                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> florencehairitu
                                 </a>
                                 <a href="https://instagram.com/spazziuscabeleireiro" target="_blank" class="inline-flex items-center text-gray-700 hover:text-accent transition-colors">
-                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> @spazziuscabeleireiro
+                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> spazziuscabeleireiro
                                 </a>
                             </div>
                         </div>
-                        <!-- Coluna 2: Maquiagem -->
-                        <div>
+
+                        <!-- Maquiagem -->
+                        <div class="mb-8">
                             <h4 class="font-semibold text-xl mb-4 text-gray-900">Maquiagem</h4>
-                            <div class="space-y-3">
+                            <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
                                 <a href="https://instagram.com/julio_maquiador" target="_blank" class="inline-flex items-center text-gray-700 hover:text-accent transition-colors">
-                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> @julio_maquiador
+                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> julio_maquiador
                                 </a>
                                 <a href="https://instagram.com/karoldobritzmakeup" target="_blank" class="inline-flex items-center text-gray-700 hover:text-accent transition-colors">
-                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> @karoldobritzmakeup
+                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> karoldobritzmakeup
                                 </a>
                             </div>
                         </div>
-                        <!-- Coluna 3: Cabelo -->
-                        <div>
+
+                        <!-- Cabelo -->
+                        <div class="mb-8">
                             <h4 class="font-semibold text-xl mb-4 text-gray-900">Cabelo</h4>
-                            <div class="space-y-3">
+                            <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
                                 <a href="https://instagram.com/camilalopeshairdresser" target="_blank" class="inline-flex items-center text-gray-700 hover:text-accent transition-colors">
-                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> @camilalopeshairdresser
+                                    <i class="fa-brands fa-instagram text-lg mr-2"></i> camilalopeshairdresser
                                 </a>
                             </div>
                         </div>
+
                         <!-- Imagem -->
-                        <div class="md:col-span-3 mt-12">
-                            <img src="imagens/outros/maquiagem.png" alt="Inspiração de maquiagem e penteado" class="rounded-lg shadow-lg w-full max-w-2xl mx-auto object-cover">
+                        <div class="mt-12">
+                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/maquiagem.png" alt="Inspiração de maquiagem e penteado" class="rounded-lg shadow-lg w-full max-w-2xl mx-auto object-cover">
                         </div>
                     </div>
                 </div>
@@ -295,24 +421,23 @@
 <!-- LISTA DE PRESENTES SECTION -->
 <section id="lista-presentes" class="py-20 md:py-32 bg-background-light">
     <div class="container mx-auto px-6 lg:px-8">
-        <h2 class="font-playfair text-4xl lg:text-5xl text-center text-gray-800 mb-6 tracking-[0.2em]">
-            LISTA DE PRESENTES
+        <h2 class="font-playfair text-4xl lg:text-5xl text-center text-gray-800 mb-6">
+            Lista de Presentes
         </h2>
-        <p class="text-center max-w-xl mx-auto text-text-dark leading-relaxed mb-16">
+        <p class="text-center max-w-xl mx-auto text-text-dark leading-relaxed text-justify mb-16">
             Queridos amigos e familiares, a presença de vocês no nosso grande dia é o nosso maior presente!<br>
             Como já temos a nossa casa montada com muito carinho, criamos uma lista de presentes diferente e divertida, 
             em que os presentes se convertem em experiências e cotas para os nossos sonhos. 
             Sintam-se à vontade para nos presentear com um pedacinho da nossa nova vida a dois!<br>
-            Caso queiram fazer um pix de qualquer outro valor:<br>
+            Caso queiram fazer um pix de qualquer outro valor:
             <span class="font-semibold">(11) 97300-0424</span>
         </p>
 
-        <!-- AQUI ESTÁ A MUDANÇA: HTML estático em vez de JavaScript -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
             <!-- Presente 1 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente1.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente1.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Ingressos para uma Atração Turística</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 325,00</p>
@@ -323,7 +448,7 @@
             <!-- Presente 2 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente2.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente2.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Uma Diária no Hotel dos Sonhos</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 685,00</p>
@@ -334,7 +459,7 @@
             <!-- Presente 3 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente3.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente3.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Jantar Romântico à Luz de Velas</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 490,00</p>
@@ -345,7 +470,7 @@
             <!-- Presente 4 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente4.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente4.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Patrocínio velocity da noiva</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 210,00</p>
@@ -356,7 +481,7 @@
             <!-- Presente 5 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente5.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente5.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Um ano de academia para os noivos</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 1295,00</p>
@@ -367,7 +492,7 @@
             <!-- Presente 6 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente6.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente6.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Ajuda de custo para os noivos experimentarem todos os hambúrguers do hard rock</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 568,00</p>
@@ -378,7 +503,7 @@
             <!-- Presente 7 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente7.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente7.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Ajuda de custo para os noivos verem o hexa</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 3690,00</p>
@@ -389,7 +514,7 @@
             <!-- Presente 8 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente8.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente8.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Ajuda de custo para o noivo conhecer o irmão perdido - Keanu Reeves</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 850,00</p>
@@ -400,7 +525,7 @@
             <!-- Presente 9 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente9.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente9.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Blusa de frio para a noiva</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 280,00</p>
@@ -412,7 +537,7 @@
             <!-- Presente 10 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente10.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente10.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Operação pagar a fatura do cartão pós lua de mel</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 1950,00</p>
@@ -423,7 +548,7 @@
             <!-- Presente 11 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente11.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente11.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Maquiagem para a noiva</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 352,00</p>
@@ -434,7 +559,7 @@
             <!-- Presente 12 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente12.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente12.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Kit "Não se Queime no Sol"</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 240,00</p>
@@ -445,7 +570,7 @@
             <!-- Presente 13 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente13.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente13.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Ingresso para a noiva conhecer o Harry Potter</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 2375,00</p>
@@ -456,7 +581,7 @@
             <!-- Presente 14 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente14.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente14.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Camiseta para o Rafael que não seja igual a 90% da população</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 375,00</p>
@@ -467,7 +592,7 @@
             <!-- Presente 15 -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center flex flex-col transition-transform duration-300 hover:scale-105">
                 <div class="mb-4">
-                    <img src="imagens/presentes/presente15.png" alt="Presente" class="rounded-md w-full h-48 object-cover">
+                    <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/presentes/presente15.png" alt="Presente" class="rounded-md w-full object-cover aspect-[4/3]">
                 </div>
                 <p class="text-gray-700 mb-2 flex-grow">Um dia no spa</p>
                 <p class="text-2xl font-bold text-gray-900 mb-6">R$ 440,00</p>
@@ -486,7 +611,7 @@
                     Confirme sua Presença
                 </h2>
 
-                <form id="rsvp-form" name="confirmacao-presenca" netlify class="max-w-2xl mx-auto space-y-6">
+                <form id="rsvp-form" name="confirmacao-presenca" netlify method="POST" action="/" class="max-w-2xl mx-auto space-y-6">
                     <!-- Campo oculto para Netlify -->
                     <input type="hidden" name="form-name" value="confirmacao-presenca" />
 
@@ -737,7 +862,7 @@
                 
                 // Preenche o modal com o código PIX correto do objeto
                 pixModalTitle.textContent = currentGiftData.title;
-                pixQrCodeImg.src = `imagens/qrcode-pix-${currentGiftData.priceValue}.png`;
+                pixQrCodeImg.src = `https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/qrcode-pix-${currentGiftData.priceValue}.png`;
                 pixCopyPasteText.value = pixCodes[currentGiftData.priceValue] || 'Código PIX indisponível.'; // Usa o objeto para buscar o código
 
                 closeMessageModal();
@@ -853,6 +978,59 @@
                 mobileMenu.classList.add('hidden');
             });
         });
+
+        // --- Lógica para Copiar Endereço ---
+        const addressElement = document.getElementById('address-text');
+        const copyTooltip = document.getElementById('copy-tooltip');
+        const addressString = "Estrada do Servidão Santa Terezinha, 14 - Sítio Stª. Terezinha Salto,SP";
+
+        addressElement.addEventListener('click', () => {
+            navigator.clipboard.writeText(addressString).then(() => {
+                // Sucesso! Mostra o tooltip.
+                copyTooltip.classList.remove('hidden');
+                
+                // Esconde o tooltip após 2 segundos
+                setTimeout(() => {
+                    copyTooltip.classList.add('hidden');
+                }, 2000);
+            }).catch(err => {
+                // Erro (raro, mas bom ter)
+                console.error('Falha ao copiar o endereço: ', err);
+                alert('Não foi possível copiar o endereço. Por favor, selecione e copie manualmente.');
+            });
+        });
+        const createCopyFunction = (elementId, tooltipId) => {
+            const element = document.getElementById(elementId);
+            const tooltip = document.getElementById(tooltipId);
+
+            if (element && tooltip) {
+                // Pega o texto de dentro do <span> para não copiar o ícone
+                const textToCopy = element.querySelector('span').textContent;
+
+                element.addEventListener('click', () => {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        tooltip.classList.remove('hidden');
+                        setTimeout(() => {
+                            tooltip.classList.add('hidden');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Falha ao copiar: ', err);
+                    });
+                });
+            }
+        };
+
+        // Aplica a função para os endereços dos hotéis
+        createCopyFunction('address-hotel-1', 'tooltip-hotel-1-address');
+        createCopyFunction('address-hotel-2', 'tooltip-hotel-2-address');
+        createCopyFunction('address-hotel-3', 'tooltip-hotel-3-address');
+        createCopyFunction('address-hotel-4', 'tooltip-hotel-4-address');
+
+        // Aplica a mesma função para os telefones dos hotéis
+        createCopyFunction('phone-hotel-1', 'tooltip-hotel-1-phone');
+        createCopyFunction('phone-hotel-2', 'tooltip-hotel-2-phone');
+        createCopyFunction('phone-hotel-3', 'tooltip-hotel-3-phone');
+        createCopyFunction('phone-hotel-4', 'tooltip-hotel-4-phone');
     </script>
 
 </body>
