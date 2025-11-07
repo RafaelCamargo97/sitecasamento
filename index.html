@@ -14,7 +14,7 @@
 
         @font-face {
             font-family: 'Lovely Coffee';
-            src: url('https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/fonts/lovely_coffee.otf') format('opentype');
+            src: url('assets/fonts/lovely_coffee.otf') format('opentype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
@@ -110,12 +110,12 @@
         <div class="absolute inset-0">
             <picture>
                 <!-- Fonte para telas MAIORES que 768px (Desktop) -->
-                <source media="(min-width: 768px)" srcset="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/placeholder_casal_desk.jpg">
+                <source media="(min-width: 768px)" srcset="assets/imgs/front_page/placeholder_casal_desk.jpeg">
                 
                 <!-- Imagem padrão para telas MENORES (Mobile) -->
-                <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/placeholder_casal_mobile.jpg" 
+                <img src="assets/imgs/front_page/placeholder_casal_mobile.jpg" 
                      alt="Foto do casal Rafaela e Rafael" 
-                     class="w-full h-full object-cover object-bottom">
+                     class="w-full h-full object-cover object-top">
             </picture>
 
             <div class="absolute inset-0 bg-black opacity-40"></div>
@@ -168,7 +168,7 @@
             <div class="container mx-auto px-6 lg:px-8">
                 <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-16">
                     <div class="w-full md:w-1/2">
-                        <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/outros/nossa_historia.png" 
+                        <img src="assets/imgs/front_page/nossa_historia.png" 
                              alt="Foto do casal em um momento descontraído"
                              class="rounded-lg shadow-xl w-full h-auto object-cover aspect-square">
                     </div>
@@ -248,11 +248,11 @@
                     <div class="flex flex-col md:flex-row justify-center items-start gap-8 md:gap-12">
                         <div class="flex-1">
                             <h4 class="font-semibold text-lg mb-2">Exemplo Traje Masculino</h4>
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/trajes/masculino.png" alt="Exemplo de traje masculino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
+                            <img src="assets/imgs/trajes/masculino.png" alt="Exemplo de traje masculino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
                         </div>
                         <div class="flex-1">
                             <h4 class="font-semibold text-lg mb-2">Exemplo Traje Feminino</h4>
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/trajes/feminino.png" alt="Exemplo de traje feminino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
+                            <img src="assets/imgs/trajes/feminino.png" alt="Exemplo de traje feminino esporte fino" class="rounded-lg shadow-lg mb-4 w-full h-auto object-cover">
                         </div>
                     </div>
 
@@ -284,7 +284,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
                         <!-- Hotel 1 -->
                         <div class="bg-background-light p-6 rounded-lg shadow-md relative">
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/unihotel.png" alt="Hotel Unihotel Salto" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <img src="assets/imgs/hoteis/unihotel.png" alt="Hotel Unihotel Salto" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
                             <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">UniHotel Salto</h4>
                             <div class="space-y-2 text-gray-600">
                                 <p id="address-hotel-1" class="flex items-start cursor-pointer hover:text-accent transition-colors">
@@ -302,7 +302,7 @@
                         </div>
                         <!-- Hotel 2 -->
                         <div class="bg-background-light p-6 rounded-lg shadow-md relative">
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/gandini.png" alt="Gandini Hotel" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <img src="assets/imgs/hoteis/gandini.png" alt="Gandini Hotel" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
                             <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Gandini Hotel</h4>
                             <div class="space-y-2 text-gray-600">
                                 <p id="address-hotel-2" class="flex items-start cursor-pointer hover:text-accent transition-colors">
@@ -319,7 +319,7 @@
                         </div>
                         <!-- Hotel 3 -->
                         <div class="bg-background-light p-6 rounded-lg shadow-md relative">
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/kk.png" alt="Hotel KK" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
+                            <img src="assets/imgs/hoteis/kk.png" alt="Hotel KK" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover">
                             <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Hotel KK</h4>
                             <div class="space-y-2 text-gray-600">
                                 <p id="address-hotel-3" class="flex items-start cursor-pointer hover:text-accent transition-colors">
@@ -336,7 +336,7 @@
                         </div>
                         <!-- Hotel 4 -->
                         <div class="bg-background-light p-6 rounded-lg shadow-md relative">
-                            <img src="https://pub-7ee3a31b900f4caa81d736bf1aee97fa.r2.dev/imagens/hoteis/ibis.png" alt="Hotel Ibis Itu" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover object-top">
+                            <img src="assets/imgs/hoteis/ibis.png" alt="Hotel Ibis Itu" class="rounded-lg shadow-lg mb-4 w-full h-56 object-cover object-top">
                             <h4 class="font-semibold text-xl mb-3 text-gray-900 text-center">Ibis Itu</h4>
                             <div class="space-y-2 text-gray-600">
                                 <p id="address-hotel-4" class="flex items-start cursor-pointer hover:text-accent transition-colors">
